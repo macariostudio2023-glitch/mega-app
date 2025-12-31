@@ -1,0 +1,64 @@
+import streamlit as st
+import random
+
+# CONFIGURAÇÃO DA PÁGINA
+st.set_page_config(
+    page_title="LotoPro - Gerador de Números",
+    page_icon="🎲",
+    layout="centered"
+)
+
+st.title("🎲 LotoPro – Gerador de Números da Loteria")
+st.write("Gere seus jogos de forma rápida, simples e organizada.")
+
+st.divider()
+
+# ESCOLHA DA LOTERIA
+tipo = st.selectbox(
+    "Escolha a loteria:",
+    ["Mega-Sena", "Quina", "Lotofácil"]
+)
+
+# QUANTIDADE DE JOGOS
+qtd = st.number_input(
+    "Quantidade de jogos:",
+    min_value=1,
+    max_value=20,
+    value=5
+)
+
+# FUNÇÃO DE GERAÇÃO
+def gerar_jogo(tipo):
+    if tipo == "Mega-Sena":
+        return sorted(random.sample(range(1, 61), 6))
+    elif tipo == "Quina":
+        return sorted(random.sample(range(1, 81), 5))
+    elif tipo == "Lotofácil":
+        return sorted(random.sample(range(1, 26), 15))
+
+# BOTÃO
+if st.button("🎯 Gerar Jogos"):
+    st.subheader("Seus jogos:")
+    jogos_texto = ""
+
+    for i in range(qtd):
+        jogo = gerar_jogo(tipo)
+        st.write(f"**Jogo {i+1}:** {jogo}")
+        jogos_texto += f"Jogo {i+1}: {jogo}\n"
+
+    # DOWNLOAD
+    st.download_button(
+        label="📥 Baixar jogos em TXT",
+        data=jogos_texto,
+        file_name="meus_jogos_loteria.txt",
+        mime="text/plain"
+    )
+
+st.divider()
+
+st.caption(
+    "⚠️ Produto para entretenimento. "
+    "Este aplicativo gera números aleatórios e não garante prêmios."
+)
+
+requirements.txt
